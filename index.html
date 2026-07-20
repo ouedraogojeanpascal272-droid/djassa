@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Djassa Emploi - Insertion socio-économique Côte d'Ivoire</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* --- Design système : couleurs drapeau ivoirien --- */
+        :root {
+            --orange: #F77F00;
+            --orange-light: #FFB347;
+            --orange-dark: #D96C00;
+            --white: #FFFFFF;
+            --green: #00843D;
+            --green-light: #2EA86E;
+            --green-dark: #00632D;
+            --dark: #1A1A2E;
+            --gray-50: #FAFAFA;
+            --gray-100: #F5F5F5;
+            --gray-200: #E8E8E8;
+            --gray-300: #D0D0D0;
+            --gray-400: #A0A0A0;
+            --gray-500: #6B6B6B;
+            --gray-600: #4A4A4A;
+            --gray-700: #333333;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--gray-50);
+            color: var(--dark);
+            line-height: 1.5;
+            padding-bottom: calc(72px + var(--safe-bottom));
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* --- Typographie --- */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        h1 {
+            font-size: 1.75rem;
+        }
+        h2 {
+            font-size: 1.4rem;
+        }
+        h3 {
+            font-size: 1.15rem;
+        }
+        p,
+        li,
+        span,
+        a {
+            font-size: 0.95rem;
+        }
+        .text-sm {
+            font-size: 0.82rem;
+        }
+        .text-xs {
+            font-size: 0.72rem;
+        }
+
+        /* --- Boutons tactiles --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.6rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            min-height: 52px;
+            min-width: 48px;
+            touch-action: manipulation;
+            user-select: none;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-primary {
+            background: var(--orange);
+            color: #fff;
+        }
+        .btn-primary:active {
+            background: var(--orange-dark);
+        }
+        .btn-secondary {
+            background: var(--green);
+            color: #fff;
+        }
+        .btn-secondary:active {
+            background: var(--green-dark);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--orange);
+            border: 2px solid var(--orange);
+        }
+        .btn-outline:active {
+            background: var(--orange);
+            color: #fff;
+        }
+        .btn-white {
+            background: #fff;
+            color: var(--dark);
+            border: 1px solid var(--gray-200);
+        }
+        .btn-white:active {
+            background: var(--gray-100);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--gray-600);
+            padding: 0.5rem 1rem;
+            min-height: 44px;
+        }
+        .btn-ghost:active {
+            background: var(--gray-100);
+        }
+        .btn-sm {
+            padding: 0.55rem 1.2rem;
+            min-height: 40px;
+            font-size: 0.88rem;
+        }
+        .btn-xs {
+            padding: 0.35rem 0.9rem;
+            min-height: 32px;
+            font-size: 0.78rem;
+        }
+        .btn-block {
+            width: 100%;
+            display: flex;
+        }
+        .btn-icon {
+            width: 52px;
+            height: 52px;
+            padding: 0;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 1.2rem;
+            transition: box-shadow 0.2s;
+            border: 1px solid var(--gray-100);
+        }
+        .card:active {
+            box-shadow: var(--shadow-md);
+        }
+        .card-clickable {
+            cursor: pointer;
+        }
+
+        /* --- Inputs --- */
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 0.3rem;
+            color: var(--gray-700);
+        }
+        .input-group .hint {
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            margin-top: 0.2rem;
+        }
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--gray-200);
+            font-size: 1rem;
+            font-family: var(--font);
+            background: #fff;
+            transition: border 0.15s;
+            min-height: 50px;
+            appearance: none;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.15);
+        }
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        /* --- Badge --- */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+        .badge-orange {
+            background: #FFF0E0;
+            color: var(--orange-dark);
+        }
+        .badge-green {
+            background: #E0F5E8;
+            color: var(--green-dark);
+        }
+        .badge-gray {
+            background: var(--gray-200);
+            color: var(--gray-600);
+        }
+        .badge-urgent {
+            background: #FFE8E8;
+            color: #C0392B;
+        }
+
+        /* --- Navigation inférieure --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0.4rem 0.2rem calc(0.4rem + var(--safe-bottom));
+            z-index: 100;
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .bottom-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.1rem;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.6rem;
+            font-weight: 500;
+            padding: 0.3rem 0.5rem;
+            border-radius: var(--radius-xs);
+            transition: color 0.15s;
+            min-width: 56px;
+            position: relative;
+        }
+        .bottom-nav a i {
+            font-size: 1.4rem;
+            transition: transform 0.15s;
+        }
+        .bottom-nav a.active {
+            color: var(--orange);
+        }
+        .bottom-nav a.active i {
+            transform: scale(1.05);
+        }
+        .bottom-nav a .nav-badge {
+            position: absolute;
+            top: 0;
+            right: 4px;
+            background: #E74C3C;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 100px;
+            font-weight: 700;
+            min-width: 18px;
+            text-align: center;
+        }
+        .bottom-nav .nav-label {
+            font-size: 0.58rem;
+            letter-spacing: 0.01em;
+        }
+
+        /* --- Top bar --- */
+        .top-bar {
+            background: #fff;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .top-bar .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--orange);
+            letter-spacing: -0.03em;
+        }
+        .top-bar .logo span {
+            color: var(--green);
+        }
+        .top-bar .logo-sub {
+            font-size: 0.6rem;
+            font-weight: 400;
+            color: var(--gray-500);
+            display: block;
+            margin-top: -2px;
+        }
+
+        /* --- Utilitaires --- */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+        .mt-2 {
+            margin-top: 1rem;
+        }
+        .mt-3 {
+            margin-top: 1.5rem;
+        }
+        .mt-4 {
+            margin-top: 2rem;
+        }
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+        .gap-1 {
+            gap: 0.5rem;
+        }
+        .gap-2 {
+            gap: 1rem;
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-col {
+            flex-direction: column;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .justify-center {
+            justify-content: center;
+        }
+        .flex-1 {
+            flex: 1;
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: var(--gray-500);
+        }
+        .text-orange {
+            color: var(--orange);
+        }
+        .text-green {
+            color: var(--green);
+        }
+        .bg-orange-light {
+            background: #FFF4E8;
+        }
+        .bg-green-light {
+            background: #EAF7EE;
+        }
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        .relative {
+            position: relative;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .shadow-card {
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- Animation de chargement --- */
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 4px solid var(--gray-200);
+            border-top: 4px solid var(--orange);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- Étoiles d'avis --- */
+        .stars {
+            color: #F5A623;
+            letter-spacing: 1px;
+        }
+        .stars .empty {
+            color: var(--gray-300);
+        }
+
+        /* --- Scrollbar discrète --- */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 100px;
+        }
+
+        /* --- Accessibilité : focus visible --- */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 2px;
+        }
+
+        /* --- Responsive fine --- */
+        @media (max-width: 420px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+            .btn {
+                font-size: 0.92rem;
+                padding: 0.7rem 1.2rem;
+                min-height: 46px;
+            }
+            .top-bar .logo {
+                font-size: 1.1rem;
+            }
+            .card {
+                padding: 0.8rem 1rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* --- Animations douces --- */
+        .fade-in {
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Gestion des erreurs / empty states --- */
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--gray-500);
+        }
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gray-300);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Tag / chip --- */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: 1px solid var(--gray-200);
+            white-space: nowrap;
+        }
+        .chip-active {
+            background: var(--orange);
+            color: #fff;
+            border-color: var(--orange);
+        }
+        .chip-green {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+        }
+
+        /* --- Pour la messagerie --- */
+        .msg-bubble {
+            max-width: 80%;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.4rem;
+            word-wrap: break-word;
+        }
+        .msg-bubble.sent {
+            background: var(--orange);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .msg-bubble.received {
+            background: var(--gray-100);
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .msg-time {
+            font-size: 0.6rem;
+            color: var(--gray-400);
+            margin-top: 0.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <!-- React + Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js">
+    </script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js">
+    </script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js">
+    </script>
+
+    <script type="text/babel">
+        // ================================================================
+        // 1. DONNÉES MOCK (simulation backend)
+        // ================================================================
+        const MOCK = {
+            users: [{
+                id: 'u1',
+                phone: '0102030405',
+                name: 'Kouadio Amani',
+                role: 'job_seeker',
+                location: 'Yopougon, Abidjan',
+                bio: 'Artisan électricien, 5 ans d\'expérience',
+                avatar: '',
+                rating: 4.5,
+                totalMissions: 23,
+                joinedDate: '2025-09-10',
+                isVerified: true,
+                autoEntrepreneur: false,
+                revenue: 145000
+            }, {
+                id: 'u2',
+                phone: '0506070809',
+                name: 'Mamadou Traoré',
+                role: 'employer',
+                location: 'Plateau, Abidjan',
+                bio: 'Responsable RH chez AfriTech',
+                avatar: '',
+                rating: 4.8,
+                totalMissions: 12,
+                joinedDate: '2025-11-01',
+                isVerified: true,
+                autoEntrepreneur: false,
+                revenue: 0
+            }, {
+                id: 'u3',
+                phone: '0708091011',
+                name: 'Fatou Koné',
+                role: 'job_seeker',
+                location: 'Bouaké',
+                bio: 'Couturière professionnelle, créations sur mesure',
+                avatar: '',
+                rating: 4.9,
+                totalMissions: 42,
+                joinedDate: '2025-08-15',
+                isVerified: true,
+                autoEntrepreneur: true,
+                revenue: 320000
+            }, {
+                id: 'u4',
+                phone: '0908070605',
+                name: 'Jean-Claude B.',
+                role: 'trainer',
+                location: 'Cocody, Abidjan',
+                bio: 'Formateur en maintenance informatique',
+                avatar: '',
+                rating: 4.3,
+                totalMissions: 8,
+                joinedDate: '2025-12-01',
+                isVerified: true,
+                autoEntrepreneur: false,
+                revenue: 0
+            }, {
+                id: 'u5',
+                phone: '0102039999',
+                name: 'Aminata Ouattara',
+                role: 'job_seeker',
+                location: 'Daloa',
+                bio: 'Coiffeuse & tisseuse, 8 ans de métier',
+                avatar: '',
+                rating: 4.7,
+                totalMissions: 31,
+                joinedDate: '2025-07-20',
+                isVerified: true,
+                autoEntrepreneur: false,
+                revenue: 98000
+            }, {
+                id: 'u6',
+                phone: '0606060606',
+                name: 'Service Client Djassa',
+                role: 'employer',
+                location: 'Abidjan',
+                bio: 'Support plateforme',
+                avatar: '',
+                rating: 5.0,
+                totalMissions: 0,
+                joinedDate: '2025-01-01',
+                isVerified: true,
+                autoEntrepreneur: false,
+                revenue: 0
+            }],
+            categories: [
+                { id: 'cat1', name: 'Électricité', icon: 'fa-bolt' },
+                { id: 'cat2', name: 'Couture', icon: 'fa-scissors' },
+                { id: 'cat3', name: 'Coiffure', icon: 'fa-cut' },
+                { id: 'cat4', name: 'Mécanique', icon: 'fa-wrench' },
+                { id: 'cat5', name: 'Maraîchage', icon: 'fa-seedling' },
+                { id: 'cat6', name: 'Chauffeur', icon: 'fa-truck' },
+                { id: 'cat7', name: 'Informatique', icon: 'fa-laptop' },
+                { id: 'cat8', name: 'Maçonnerie', icon: 'fa-hard-hat' },
+                { id: 'cat9', name: 'Ménage', icon: 'fa-broom' },
+                { id: 'cat10', name: 'Cuisine', icon: 'fa-utensils' },
+            ],
+            missions: [{
+                id: 'm1',
+                title: 'Électricien urgent à Yopougon',
+                description: 'Besoin d\'un électricien pour réparer un court-circuit. Travail ce week-end. Matériel fourni.',
+                category: 'cat1',
+                location: 'Yopougon, Abidjan',
+                budget: 35000,
+                urgency: true,
+                status: 'open',
+                postedBy: 'u2',
+                assignedTo: null,
+                createdDate: '2026-07-18T10:30:00',
+                startDate: '2026-07-20T08:00:00',
+                endDate: '2026-07-20T18:00:00',
+                isFormal: false,
+                applications: ['u1', 'u5']
+            }, {
+                id: 'm2',
+                title: 'Couturière pour uniformes scolaires',
+                description: 'Confection de 50 uniformes pour une école primaire. Délai 2 semaines. Tissu fourni.',
+                category: 'cat2',
+                location: 'Bouaké',
+                budget: 120000,
+                urgency: false,
+                status: 'open',
+                postedBy: 'u6',
+                assignedTo: null,
+                createdDate: '2026-07-17T14:15:00',
+                startDate: '2026-07-22T09:00:00',
+                endDate: '2026-08-05T17:00:00',
+                isFormal: false,
+                applications: ['u3']
+            }, {
+                id: 'm3',
+                title: 'Coiffure pour mariage (10 femmes)',
+                description: 'Recherche coiffeuse expérimentée pour coiffer 10 femmes le jour du mariage. Déplacement à Daloa.',
+                category: 'cat3',
+                location: 'Daloa',
+                budget: 75000,
+                urgency: true,
+                status: 'open',
+                postedBy: 'u2',
+                assignedTo: null,
+                createdDate: '2026-07-16T08:45:00',
+                startDate: '2026-07-25T06:00:00',
+                endDate: '2026-07-25T12:00:00',
+                isFormal: false,
+                applications: ['u5']
+            }, {
+                id: 'm4',
+                title: 'Mécanicien poids lourds',
+                description: 'Révision complète de 3 camions. Atelier à Yamoussoukro. Expérience requise.',
+                category: 'cat4',
+                location: 'Yamoussoukro',
+                budget: 180000,
+                urgency: false,
+                status: 'open',
+                postedBy: 'u6',
+                assignedTo: null,
+                createdDate: '2026-07-15T11:20:00',
+                startDate: '2026-07-28T08:00:00',
+                endDate: '2026-07-31T17:00:00',
+                isFormal: false,
+                applications: []
+            }, {
+                id: 'm5',
+                title: 'Développeur web (stage rémunéré)',
+                description: 'Stage de 3 mois en développement web. Apprentissage sur le tas. Bonne opportunité pour débutant.',
+                category: 'cat7',
+                location: 'Plateau, Abidjan',
+                budget: 250000,
+                urgency: false,
+                status: 'open',
+                postedBy: 'u2',
+                assignedTo: null,
+                createdDate: '2026-07-14T09:00:00',
+                startDate: '2026-08-01T09:00:00',
+                endDate: '2026-10-31T17:00:00',
+                isFormal: true,
+                applications: []
+            }, {
+                id: 'm6',
+                title: 'Maraîcher pour jardin communautaire',
+                description: 'Entretien et récolte d\'un jardin de 2 hectares. Produits vendus sur le marché local.',
+                category: 'cat5',
+                location: 'Anyama',
+                budget: 65000,
+                urgency: false,
+                status: 'open',
+                postedBy: 'u6',
+                assignedTo: null,
+                createdDate: '2026-07-13T16:30:00',
+                startDate: '2026-07-26T06:00:00',
+                endDate: '2026-08-26T18:00:00',
+                isFormal: false,
+                applications: []
+            }],
+            trainings: [{
+                id: 't1',
+                title: 'Électricité bâtiment - Niveau 1',
+                description: 'Formation courte de 4 semaines : bases de l\'électricité, normes, sécurité. Débouchés garantis.',
+                provider: 'Centre AfriForm',
+                duration: '4 semaines',
+                location: 'Abidjan, Yopougon',
+                price: 45000,
+                insertionRate: 78,
+                category: 'cat1',
+                startDate: '2026-08-15',
+                endDate: '2026-09-12',
+                availableSpots: 12,
+                isCertified: true,
+                image: ''
+            }, {
+                id: 't2',
+                title: 'Couture industrielle et création',
+                description: 'Maîtrise des machines industrielles, patronage, retouches. Stage pratique inclus.',
+                provider: 'École de Mode Ivoire',
+                duration: '6 semaines',
+                location: 'Abidjan, Treichville',
+                price: 60000,
+                insertionRate: 85,
+                category: 'cat2',
+                startDate: '2026-08-01',
+                endDate: '2026-09-12',
+                availableSpots: 8,
+                isCertified: true,
+                image: ''
+            }, {
+                id: 't3',
+                title: 'Coiffure moderne & tressage',
+                description: 'Techniques de tressage, coiffure africaine, soins capillaires. Matériel fourni.',
+                provider: 'Beauty Academy',
+                duration: '3 semaines',
+                location: 'Abidjan, Cocody',
+                price: 35000,
+                insertionRate: 72,
+                category: 'cat3',
+                startDate: '2026-08-20',
+                endDate: '2026-09-10',
+                availableSpots: 15,
+                isCertified: false,
+                image: ''
+            }, {
+                id: 't4',
+                title: 'Mécanique automobile - Initiation',
+                description: 'Diagnostic, entretien, réparation moteur. Atelier pratique sur véhicules réels.',
+                provider: 'Garage École AutoTech',
+                duration: '5 semaines',
+                location: 'Abidjan, Port-Bouët',
+                price: 55000,
+                insertionRate: 70,
+                category: 'cat4',
+                startDate: '2026-09-01',
+                endDate: '2026-10-06',
+                availableSpots: 10,
+                isCertified: true,
+                image: ''
+            }, {
+                id: 't5',
+                title: 'Maraîchage bio et gestion',
+                description: 'Techniques de culture biologique, irrigation, gestion de la production et commercialisation.',
+                provider: 'AgriForm CI',
+                duration: '4 semaines',
+                location: 'Yamoussoukro',
+                price: 30000,
+                insertionRate: 65,
+                category: 'cat5',
+                startDate: '2026-09-15',
+                endDate: '2026-10-13',
+                availableSpots: 20,
+                isCertified: false,
+                image: ''
+            }, {
+                id: 't6',
+                title: 'Développement web full-stack',
+                description: 'HTML, CSS, JavaScript, React, Node.js. Projet final à présenter à des recruteurs.',
+                provider: 'AfriCode Hub',
+                duration: '6 semaines',
+                location: 'Abidjan, Plateau',
+                price: 80000,
+                insertionRate: 88,
+                category: 'cat7',
+                startDate: '2026-08-10',
+                endDate: '2026-09-21',
+                availableSpots: 6,
+                isCertified: true,
+                image: ''
+            }],
+            reviews: [
+                { id: 'r1', missionId: 'm1', reviewerId: 'u2', revieweeId: 'u1', rating: 5,
+                comment: 'Excellent travail, ponctuel et professionnel.', date: '2026-07-19' },
+                { id: 'r2', missionId: 'm2', reviewerId: 'u6', revieweeId: 'u3', rating: 5,
+                    comment: 'Superbe couture, les uniformes sont parfaits.', date: '2026-07-18' },
+                { id: 'r3', missionId: 'm3', reviewerId: 'u2', revieweeId: 'u5', rating: 4,
+                    comment: 'Bon travail, un peu de retard mais qualité au rendez-vous.', date: '2026-07-17' },
+                { id: 'r4', missionId: 'm1', reviewerId: 'u1', revieweeId: 'u2', rating: 5,
+                    comment: 'Client très sympa, paiement rapide.', date: '2026-07-19' },
+            ],
+            messages: [
+                { id: 'msg1', senderId: 'u1', receiverId: 'u2', content: 'Bonjour, je suis disponible pour la mission électricien.',
+                    timestamp: '2026-07-18T11:00:00', isRead: true, missionId: 'm1' },
+                { id: 'msg2', senderId: 'u2', receiverId: 'u1', content: 'Parfait, on se voit samedi à 8h.',
+                    timestamp: '2026-07-18T11:30:00', isRead: true, missionId: 'm1' },
+                { id: 'msg3', senderId: 'u3', receiverId: 'u6', content: 'Je confirme pour les uniformes, merci.',
+                    timestamp: '2026-07-17T15:00:00', isRead: false, missionId: 'm2' },
+            ],
+            notifications: [
+                { id: 'n1', userId: 'u1', type: 'mission', content: 'Votre candidature pour "Électricien urgent" a été acceptée.',
+                    isRead: false, timestamp: '2026-07-18T12:00:00', link: '/missions/m1' },
+                { id: 'n2', userId: 'u5', type: 'mission', content: 'Nouvelle mission "Coiffure mariage" dans votre région.',
+                    isRead: false, timestamp: '2026-07-17T08:00:00', link: '/missions/m3' },
+                { id: 'n3', userId: 'u1', type: 'training', content: 'Formation "Électricité bâtiment" recommandée pour vous.',
+                    isRead: true, timestamp: '2026-07-16T09:00:00', link: '/trainings/t1' },
+            ],
+            transactions: [
+                { id: 'tx1', userId: 'u1', amount: 35000, type: 'payment', status: 'completed', date: '2026-07-19',
+                    missionId: 'm1' },
+                { id: 'tx2', userId: 'u3', amount: 120000, type: 'payment', status: 'completed', date: '2026-07-18',
+                    missionId: 'm2' },
+            ]
+        };
+
+        // ================================================================
+        // 2. HELPERS & SERVICES
+        // ================================================================
+        const storage = {
+            get: (key) => {
+                try { return JSON.parse(localStorage.getItem('djassa_' + key)); } catch { return null; }
+            },
+            set: (key, val) => localStorage.setItem('djassa_' + key, JSON.stringify(val)),
+            remove: (key) => localStorage.removeItem('djassa_' + key),
+        };
+
+        let currentUser = storage.get('currentUser') || null;
+
+        function saveSession(user) {
+            currentUser = user;
+            storage.set('currentUser', user);
+        }
+
+        function clearSession() {
+            currentUser = null;
+            storage.remove('currentUser');
+        }
+
+        const Api = {
+            getUsers: () => [...MOCK.users],
+            getUser: (id) => MOCK.users.find(u => u.id === id),
+            getMissions: () => [...MOCK.missions],
+            getMission: (id) => MOCK.missions.find(m => m.id === id),
+            getTrainings: () => [...MOCK.trainings],
+            getTraining: (id) => MOCK.trainings.find(t => t.id === id),
+            getCategories: () => [...MOCK.categories],
+            getReviews: (userId) => MOCK.reviews.filter(r => r.revieweeId === userId),
+            getMessages: (userId) => MOCK.messages.filter(m => m.senderId === userId || m.receiverId === userId),
+            getNotifications: (userId) => MOCK.notifications.filter(n => n.userId === userId),
+            getTransactions: (userId) => MOCK.transactions.filter(t => t.userId === userId),
+            getCategoryName: (id) => { const c = MOCK.categories.find(cat => cat.id === id); return c ? c.name :
+                    'Non catégorisé'; },
+            getCategoryIcon: (id) => { const c = MOCK.categories.find(cat => cat.id === id); return c ? c.icon :
+                    'fa-tag'; },
+            getUserName: (id) => { const u = MOCK.users.find(u => u.id === id); return u ? u.name : 'Utilisateur'; },
+            getUserRating: (id) => { const u = MOCK.users.find(u => u.id === id); return u ? u.rating : 0; },
+            getApplicants: (missionId) => {
+                const m = MOCK.missions.find(mi => mi.id === missionId);
+                if (!m) return [];
+                return m.applications.map(id => MOCK.users.find(u => u.id === id)).filter(Boolean);
+            },
+            applyToMission: (userId, missionId) => {
+                const m = MOCK.missions.find(mi => mi.id === missionId);
+                if (m && !m.applications.includes(userId)) {
+                    m.applications.push(userId);
+                    return true;
+                }
+                return false;
+            },
+            addMission: (data) => {
+                const newM = {
+                    id: 'm' + Date.now(),
+                    ...data,
+                    status: 'open',
+                    createdDate: new Date().toISOString(),
+                    applications: [],
+                    assignedTo: null,
+                };
+                MOCK.missions.unshift(newM);
+                return newM;
+            },
+            addMessage: (senderId, receiverId, content, missionId) => {
+                const msg = {
+                    id: 'msg' + Date.now(),
+                    senderId,
+                    receiverId,
+                    content,
+                    timestamp: new Date().toISOString(),
+                    isRead: false,
+                    missionId: missionId || null,
+                };
+                MOCK.messages.push(msg);
+                return msg;
+            },
+            addNotification: (userId, type, content, link) => {
+                const n = {
+                    id: 'n' + Date.now(),
+                    userId,
+                    type,
+                    content,
+                    isRead: false,
+                    timestamp: new Date().toISOString(),
+                    link: link || '#',
+                };
+                MOCK.notifications.push(n);
+                return n;
+            },
+            markNotificationRead: (id) => {
+                const n = MOCK.notifications.find(not => not.id === id);
+                if (n) n.isRead = true;
+            },
+            login: (phone) => {
+                let user = MOCK.users.find(u => u.phone === phone);
+                if (!user) {
+                    user = {
+                        id: 'u' + Date.now(),
+                        phone,
+                        name: 'Utilisateur ' + phone.slice(-4),
+                        role: 'job_seeker',
+                        location: 'Non renseigné',
+                        bio: '',
+                        avatar: '',
+                        rating: 0,
+                        totalMissions: 0,
+                        joinedDate: new Date().toISOString().slice(0, 10),
+                        isVerified: false,
+                        autoEntrepreneur: false,
+                        revenue: 0
+                    };
+                    MOCK.users.push(user);
+                }
+                saveSession(user);
+                return user;
+            },
+            updateUser: (id, data) => {
+                const idx = MOCK.users.findIndex(u => u.id === id);
+                if (idx >= 0) {
+                    MOCK.users[idx] = { ...MOCK.users[idx], ...data };
+                    if (currentUser && currentUser.id === id) {
+                        saveSession(MOCK.users[idx]);
+                    }
+                    return MOCK.users[idx];
+                }
+                return null;
+            }
+        };
+
+        // ================================================================
+        // 3. COMPOSANTS REACT
+        // ================================================================
+
+        const { useState, useEffect, useRef, useCallback, useContext, createContext, useMemo } = React;
+
+        const AppContext = createContext(null);
+
+        function AppProvider({ children }) {
+            const [user, setUser] = useState(currentUser);
+            const [missions, setMissions] = useState([]);
+            const [trainings, setTrainings] = useState([]);
+            const [notifications, setNotifications] = useState([]);
+            const [messages, setMessages] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [refetch, setRefetch] = useState(0);
+
+            const refresh = useCallback(() => setRefetch(r => r + 1), []);
+
+            useEffect(() => {
+                setLoading(true);
+                setTimeout(() => {
+                    setMissions(Api.getMissions());
+                    setTrainings(Api.getTrainings());
+                    if (user) {
+                        setNotifications(Api.getNotifications(user.id));
+                        setMessages(Api.getMessages(user.id));
+                    } else {
+                        setNotifications([]);
+                        setMessages([]);
+                    }
+                    setLoading(false);
+                }, 200);
+            }, [user, refetch]);
+
+            const login = (phone) => {
+                const u = Api.login(phone);
+                setUser(u);
+                return u;
+            };
+
+            const logout = () => {
+                clearSession();
+                setUser(null);
+                setNotifications([]);
+                setMessages([]);
+            };
+
+            const applyMission = (missionId) => {
+                if (!user) return false;
+                const ok = Api.applyToMission(user.id, missionId);
+                if (ok) {
+                    const m = Api.getMission(missionId);
+                    if (m) {
+                        const poster = Api.getUser(m.postedBy);
+                        if (poster) {
+                            Api.addNotification(poster.id, 'application',
+                                `${user.name} a postulé pour "${m.title}"`, `/missions/${missionId}`);
+                        }
+                    }
+                    refresh();
+                }
+                return ok;
+            };
+
+            const sendMessage = (receiverId, content, missionId) => {
+                if (!user) return null;
+                const msg = Api.addMessage(user.id, receiverId, content, missionId);
+                setMessages(prev => [...prev, msg]);
+                const receiver = Api.getUser(receiverId);
+                if (receiver) {
+                    const mission = missionId ? Api.getMission(missionId) : null;
+                    const label = mission ? ` sur "${mission.title}"` : '';
+                    Api.addNotification(receiverId, 'message',
+                        `${user.name} vous a envoyé un message${label}`, '/messages');
+                }
+                return msg;
+            };
+
+            const postMission = (data) => {
+                if (!user) return null;
+                const newM = Api.addMission({ ...data, postedBy: user.id });
+                setMissions(prev => [newM, ...prev]);
+                refresh();
+                return newM;
+            };
+
+            const updateProfile = (data) => {
+                if (!user) return null;
+                const updated = Api.updateUser(user.id, data);
+                setUser(updated);
+                refresh();
+                return updated;
+            };
+
+            const value = {
+                user,
+                setUser,
+                login,
+                logout,
+                missions,
+                trainings,
+                notifications,
+                messages,
+                loading,
+                refresh,
+                applyMission,
+                sendMessage,
+                postMission,
+                updateProfile,
+                getCategoryName: Api.getCategoryName,
+                getCategoryIcon: Api.getCategoryIcon,
+                getUserName: Api.getUserName,
+                getUserRating: Api.getUserRating,
+                getReviews: Api.getReviews,
+                getTransactions: Api.getTransactions,
+                getApplicants: Api.getApplicants,
+                markNotificationRead: Api.markNotificationRead,
+                Api,
+            };
+
+            return React.createElement(AppContext.Provider, { value }, children);
+        }
+
+        function useApp() {
+            return useContext(AppContext);
+        }
+
+        // --- Composants réutilisables ---
+
+        function Stars({ rating, max = 5 }) {
+            const full = Math.floor(rating);
+            const half = rating - full >= 0.5 ? 1 : 0;
+            const empty = max - full - half;
+            return React.createElement('span', { className: 'stars' },
+                [...Array(full)].map((_, i) => React.createElement('i', { key: 'f' + i, className: 'fas fa-star' })),
+                half > 0 ? React.createElement('i', { key: 'h', className: 'fas fa-star-half-alt' }) : null,
+                [...Array(empty)].map((_, i) => React.createElement('i', { key: 'e' + i, className: 'far fa-star empty' }))
+            );
+        }
+
+        function RatingDisplay({ rating, count }) {
+            return React.createElement('span', { className: 'flex items-center gap-1 text-sm' },
+                React.createElement(Stars, { rating }),
+                React.createElement('span', { className: 'text-muted text-xs' }, `(${rating.toFixed(1)})`),
+                count !== undefined ? React.createElement('span', { className: 'text-muted text-xs' }, `· ${count} avis`) :
+                null
+            );
+        }
+
+        function Chip({ label, active, icon, color, onClick }) {
+            const cls = `chip ${active ? 'chip-active' : ''} ${color === 'green' ? 'chip-green' : ''}` +
+                (onClick ? ' cursor-pointer' : '');
+            return React.createElement('span', { className: cls, onClick },
+                icon ? React.createElement('i', { className: icon }) : null,
+                label
+            );
+        }
+
+        function MissionCard({ mission, onClick }) {
+            const app = useApp();
+            const catName = app.getCategoryName(mission.category);
+            const catIcon = app.getCategoryIcon(mission.category);
+            const poster = app.getUserName(mission.postedBy);
+            const urgency = mission.urgency;
+            const status = mission.status;
+
+            return React.createElement('div', {
+                className: 'card card-clickable fade-in',
+                onClick: () => onClick && onClick(mission.id)
+            },
+                React.createElement('div', { className: 'flex justify-between items-start mb-1' },
+                    React.createElement('div', { className: 'flex-1' },
+                        React.createElement('h3', { className: 'text-base font-bold' }, mission.title),
+                        React.createElement('div', { className: 'flex items-center gap-2 text-xs text-muted mt-0.5' },
+                            React.createElement('i', { className: `fas ${catIcon}` }),
+                            React.createElement('span', null, catName),
+                            React.createElement('span', null, '·'),
+                            React.createElement('i', { className: 'fas fa-map-marker-alt' }),
+                            React.createElement('span', { className: 'truncate' }, mission.location)
+                        )
+                    ),
+                    React.createElement('div', { className: 'flex flex-col items-end gap-1 ml-2' },
+                        urgency ? React.createElement('span', { className: 'badge badge-urgent' }, 'Urgent') : null,
+                        React.createElement('span', { className: 'font-bold text-orange text-sm' },
+                            mission.budget.toLocaleString(), ' FCFA'
+                        )
+                    )
+                ),
+                React.createElement('p', { className: 'text-sm text-muted line-clamp-2 my-1' }, mission.description),
+                React.createElement('div', { className: 'flex justify-between items-center mt-2 text-xs text-muted' },
+                    React.createElement('span', null,
+                        React.createElement('i', { className: 'far fa-user' }), ' ', poster
+                    ),
+                    React.createElement('span', null,
+                        React.createElement('i', { className: 'far fa-calendar-alt' }), ' ',
+                        new Date(mission.createdDate).toLocaleDateString('fr-CI')
+                    ),
+                    React.createElement('span', { className: `badge ${status === 'open' ? 'badge-green' : 'badge-gray'}` },
+                        status === 'open' ? 'Disponible' : 'Fermée'
+                    )
+                )
+            );
+        }
+
+        function TrainingCard({ training, onClick }) {
+            const app = useApp();
+            const catName = app.getCategoryName(training.category);
+            const catIcon = app.getCategoryIcon(training.category);
+
+            return React.createElement('div', {
+                className: 'card card-clickable fade-in',
+                onClick: () => onClick && onClick(training.id)
+            },
+                React.createElement('div', { className: 'flex justify-between items-start' },
+                    React.createElement('div', { className: 'flex-1' },
+                        React.createElement('h3', { className: 'text-base font-bold' }, training.title),
+                        React.createElement('div', { className: 'flex items-center gap-2 text-xs text-muted mt-0.5' },
+                            React.createElement('i', { className: `fas ${catIcon}` }),
+                            React.createElement('span', null, catName),
+                            React.createElement('span', null, '·'),
+                            React.createElement('i', { className: 'fas fa-clock' }),
+                            React.createElement('span', null, training.duration)
+                        )
+                    ),
+                    React.createElement('div', { className: 'flex flex-col items-end' },
+                        React.createElement('span', { className: 'badge badge-green' },
+                            training.insertionRate, '% insertion'
+                        )
+                    )
+                ),
+                React.createElement('p', { className: 'text-sm text-muted line-clamp-2 my-1' }, training.description),
+                React.createElement('div', { className: 'flex justify-between items-center mt-2 text-xs text-muted' },
+                    React.createElement('span', null,
+                        React.createElement('i', { className: 'fas fa-building' }), ' ', training.provider
+                    ),
+                    React.createElement('span', null,
+                        React.createElement('i', { className: 'fas fa-map-marker-alt' }), ' ', training.location
+                    ),
+                    React.createElement('span', { className: 'font-bold text-green' },
+                        training.price.toLocaleString(), ' FCFA'
+                    )
+                )
+            );
+        }
+
+        // --- Layout avec barre de navigation ---
+
+        function BottomNav() {
+            const app = useApp();
+            const path = window.location.pathname;
+            const unreadCount = app.notifications ? app.notifications.filter(n => !n.isRead).length : 0;
+            const hasUnreadMsg = app.messages ? app.messages.some(m => !m.isRead && m.receiverId === app.user?.id) : false;
+
+            const links = [
+                { to: '/', icon: 'fa-home', label: 'Accueil' },
+                { to: '/marketplace', icon: 'fa-search', label: 'Missions' },
+                { to: '/post', icon: 'fa-plus-circle', label: 'Publier' },
+                { to: '/messages', icon: 'fa-envelope', label: 'Messages', badge: hasUnreadMsg ? '•' : null },
+                { to: '/profile', icon: 'fa-user', label: 'Profil' },
+            ];
+
+            return React.createElement('nav', { className: 'bottom-nav' },
+                links.map(link => {
+                    const active = path === link.to || (link.to !== '/' && path.startsWith(link.to));
+                    return React.createElement('a', {
+                        key: link.to,
+                        href: link.to,
+                        className: active ? 'active' : '',
+                        onClick: (e) => { e.preventDefault();
+                            navigate(link.to); }
+                    },
+                        React.createElement('i', { className: `fas ${link.icon}` }),
+                        link.badge ? React.createElement('span', { className: 'nav-badge' }, link.badge) : null,
+                        React.createElement('span', { className: 'nav-label' }, link.label)
+                    );
+                })
+            );
+        }
+
+        function navigate(path) {
+            window.history.pushState({}, '', path);
+            renderApp();
+        }
+
+        function PageWrapper({ children, title, back, actions }) {
+            return React.createElement('div', { className: 'container fade-in' },
+                React.createElement('div', { className: 'top-bar' },
+                    React.createElement('div', { className: 'flex items-center gap-3' },
+                        back ? React.createElement('button', {
+                            className: 'btn-ghost btn-sm !p-2 !min-h-0 text-gray-600',
+                            onClick: () => navigate(back)
+                        },
+                            React.createElement('i', { className: 'fas fa-arrow-left text-lg' })
+                        ) : null,
+                        React.createElement('div', null,
+                            React.createElement('span', { className: 'logo' }, 'Djassa', React.createElement('span', null,
+                                    'Emploi')),
+                            React.createElement('span', { className: 'logo-sub' }, 'Côte d\'Ivoire')
+                        )
+                    ),
+                    actions ? React.createElement('div', { className: 'flex gap-2' }, actions) : null
+                ),
+                React.createElement('div', { className: 'mt-2 pb-4' },
+                    title ? React.createElement('h1', { className: 'mb-3 text-xl' }, title) : null,
+                    children
+                )
+            );
+        }
+
+        // ================================================================
+        // 4. PAGES (CORRIGÉES)
+        // ================================================================
+
+        // --- Accueil ---
+        function HomePage() {
+            const app = useApp();
+            const { user, missions, trainings, loading } = app;
+
+            if (loading) {
+                return React.createElement(PageWrapper, { title: 'Chargement...' },
+                    React.createElement('div', { className: 'flex justify-center py-12' },
+                        React.createElement('div', { className: 'spinner' })
+                    )
+                );
+            }
+
+            const recentMissions = missions.slice(0, 3);
+            const recentTrainings = trainings.slice(0, 3);
+            const unreadNotifs = app.notifications ? app.notifications.filter(n => !n.isRead).length : 0;
+
+            return React.createElement(PageWrapper, {
+                title: null,
+                actions: user ? React.createElement('div', { className: 'relative' },
+                    React.createElement('button', {
+                        className: 'btn-ghost btn-sm !p-2 !min-h-0 text-gray-600 relative',
+                        onClick: () => navigate('/notifications')
+                    },
+                        React.createElement('i', { className: 'fas fa-bell text-xl' }),
+                        unreadNotifs > 0 ? React.createElement('span', {
+                            className: 'absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold'
+                        }, unreadNotifs > 9 ? '9+' : unreadNotifs) : null
+                    )
+                ) : null
+            },
+                React.createElement('div', { className: 'bg-orange-light rounded-2xl p-5 mb-4 flex items-center justify-between' },
+                    React.createElement('div', null,
+                        React.createElement('h2', { className: 'text-lg font-bold text-orange-dark' },
+                            user ? `Bonjour ${user.name.split(' ')[0]} !` : 'Bienvenue sur Djassa Emploi'
+                        ),
+                        React.createElement('p', { className: 'text-sm text-gray-600 mt-1' },
+                            user ? 'Trouvez votre prochaine mission ou formez-vous.' :
+                            'Connectez-vous pour accéder à toutes les opportunités.'
+                        )
+                    ),
+                    React.createElement('i', { className: 'fas fa-handshake text-4xl text-orange' })
+                ),
+                React.createElement('div', { className: 'grid grid-cols-3 gap-2 mb-4' },
+                    React.createElement('div', { className: 'card text-center py-3' },
+                        React.createElement('div', { className: 'font-bold text-orange text-xl' }, missions.length),
+                        React.createElement('div', { className: 'text-xs text-muted' }, 'Missions')
+                    ),
+                    React.createElement('div', { className: 'card text-center py-3' },
+                        React.createElement('div', { className: 'font-bold text-green text-xl' }, trainings.length),
+                        React.createElement('div', { className: 'text-xs text-muted' }, 'Formations')
+                    ),
+                    React.createElement('div', { className: 'card text-center py-3' },
+                        React.createElement('div', { className: 'font-bold text-gray-600 text-xl' },
+                            user ? user.totalMissions : '0'
+                        ),
+                        React.createElement('div', { className: 'text-xs text-muted' }, 'Mes missions')
+                    )
+                ),
+                React.createElement('div', { className: 'mb-4' },
+                    React.createElement('div', { className: 'flex justify-between items-center mb-2' },
+                        React.createElement('h3', { className: 'font-bold' }, 'Métiers'),
+                        React.createElement('button', { className: 'text-sm text-orange font-medium', onClick: () => navigate(
+                                '/marketplace') }, 'Voir tout →')
+                    ),
+                    React.createElement('div', { className: 'flex gap-2 overflow-x-auto pb-2' },
+                        app.Api.getCategories().slice(0, 8).map(cat =>
+                            React.createElement('button', {
+                                key: cat.id,
+                                className: 'flex flex-col items-center gap-1 bg-white px-4 py-3 rounded-2xl shadow-sm border border-gray-100 min-w-[72px]',
+                                onClick: () => navigate('/marketplace?cat=' + cat.id)
+                            },
+                                React.createElement('i', { className: `fas ${cat.icon} text-xl text-orange` }),
+                                React.createElement('span', { className: 'text-xs font-medium' }, cat.name)
+                            )
+                        )
+                    )
+                ),
+                React.createElement('div', { className: 'mb-4' },
+                    React.createElement('div', { className: 'flex justify-between items-center mb-2' },
+                        React.createElement('h3', { className: 'font-bold' }, 'Missions récentes'),
+                        React.createElement('button', { className: 'text-sm text-orange font-medium', onClick: () => navigate(
+                                '/marketplace') }, 'Voir tout →')
+                    ),
+                    recentMissions.length === 0 ?
+                    React.createElement('div', { className: 'text-center text-muted py-4 text-sm' },
+                        'Aucune mission pour le moment. Publiez la vôtre !'
+                    ) :
+                    recentMissions.map(m => React.createElement(MissionCard, { key: m.id, mission: m, onClick: (id) =>
+                            navigate('/missions/' + id) }))
+                ),
+                React.createElement('div', null,
+                    React.createElement('div', { className: 'flex justify-between items-center mb-2' },
+                        React.createElement('h3', { className: 'font-bold' }, 'Formations recommandées'),
+                        React.createElement('button', { className: 'text-sm text-orange font-medium', onClick: () => navigate(
+                                '/trainings') }, 'Voir tout →')
+                    ),
+                    recentTrainings.length === 0 ?
+                    React.createElement('div', { className: 'text-center text-muted py-4 text-sm' },
+                        'Aucune formation disponible.'
+                    ) :
+                    recentTrainings.map(t => React.createElement(TrainingCard, { key: t.id, training: t, onClick: (id) =>
+                            navigate('/trainings/' + id) }))
+                ),
+                !user ? React.createElement('div', { className: 'mt-4 p-4 bg-green-light rounded-xl text-center' },
+                    React.createElement('p', { className: 'text-sm font-medium' },
+                        '👉 Inscrivez-vous avec votre numéro de téléphone pour postuler et publier des missions.'
+                    ),
+                    React.createElement('button', { className: 'btn btn-secondary mt-3', onClick: () => navigate('/login') },
+                        'Se connecter / S\'inscrire'
+                    )
+                ) : null
+            );
+        }
+
+        // --- Connexion / Inscription ---
+        function LoginPage() {
+            const app = useApp();
+            const [phone, setPhone] = useState('');
+            const [error, setError] = useState('');
+            const [loading, setLoading] = useState(false);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const clean = phone.replace(/\D/g, '');
+                if (clean.length < 8) {
+                    setError('Numéro invalide (ex: 0102030405)');
+                    return;
+                }
+                setLoading(true);
+                setError('');
+                setTimeout(() => {
+                    app.login(clean);
+                    setLoading(false);
+                    navigate('/');
+                }, 400);
+            };
+
+            return React.createElement(PageWrapper, { title: 'Connexion' },
+                React.createElement('div', { className: 'card mt-4' },
+                    React.createElement('p', { className: 'text-sm text-muted mb-4' },
+                        'Entrez votre numéro de téléphone pour vous connecter ou créer un compte.'
+                    ),
+                    React.createElement('form', { onSubmit: handleSubmit },
+                        React.createElement('div', { className: 'input-group' },
+                            React.createElement('label', null, 'Numéro de téléphone'),
+                            React.createElement('div', { className: 'relative' },
+                                React.createElement('span', { className: 'absolute left-3 top-1/2 -translate-y-1/2 text-gray-400' },
+                                    '+225'
+                                ),
+                                React.createElement('input', {
+                                    type: 'tel',
+                                    value: phone,
+                                    onChange: (e) => setPhone(e.target.value),
+                                    placeholder: '01 02 03 04 05',
+                                    className: 'pl-12',
+                                    autoFocus: true,
+                                    disabled: loading
+                                })
+                            ),
+                            error ? React.createElement('p', { className: 'text-red-500 text-sm mt-1' }, error) : null
+                        ),
+                        React.createElement('button', {
+                            type: 'submit',
+                            className: 'btn btn-primary',
+                            disabled: loading
+                        },
+                            loading ? React.createElement('i', { className: 'fas fa-spinner fa-spin' }) :
+                            React.createElement('i', { className: 'fas fa-phone' }),
+                            ' Se connecter / S\'inscrire'
+                        )
+                    ),
+                    React.createElement('p', { className: 'text-xs text-muted mt-3 text-center' },
+                        'En continuant, vous acceptez nos conditions d\'utilisation.'
+                    )
+                )
+            );
+        }
+
+        // --- Marketplace ---
+        function MarketplacePage() {
+            const app = useApp();
+            const [catFilter, setCatFilter] = useState('');
+            const [searchTerm, setSearchTerm] = useState('');
+
+            useEffect(() => {
+                const params = new URLSearchParams(window.location.search);
+                const cat = params.get('cat');
+                if (cat) setCatFilter(cat);
+            }, []);
+
+            let filtered = app.missions.filter(m => m.status === 'open');
+            if (catFilter) {
+                filtered = filtered.filter(m => m.category === catFilter);
+            }
+            if (searchTerm.trim()) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(m =>
+                    m.title.toLowerCase().includes(term) ||
+                    m.description.toLowerCase().includes(term) ||
+                    m.location.toLowerCase().includes(term)
+                );
+            }
+
+            const categories = app.Api.getCategories();
+
+            return React.createElement(PageWrapper, {
+                title: 'Missions disponibles',
+                back: '/',
+                actions: React.createElement('button', {
+                    className: 'btn btn-primary btn-sm !min-h-0 !py-2 !px-4 text-sm',
+                    onClick: () => navigate('/post')
+                },
+                    React.createElement('i', { className: 'fas fa-plus' }),
+                    ' Publier'
+                )
+            },
+                React.createElement('div', { className: 'mb-3' },
+                    React.createElement('div', { className: 'relative' },
+                        React.createElement('i', { className: 'fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400' }),
+                        React.createElement('input', {
+                            type: 'text',
+                            placeholder: 'Rechercher une mission...',
+                            value: searchTerm,
+                            onChange: (e) => setSearchTerm(e.target.value),
+                            className: 'pl-10'
+                        })
+                    ),
+                    React.createElement('div', { className: 'flex gap-1 overflow-x-auto mt-2 pb-1' },
+                        React.createElement(Chip, {
+                            label: 'Tous',
+                            active: !catFilter,
+                            onClick: () => setCatFilter('')
+                        }),
+                        categories.slice(0, 10).map(cat =>
+                            React.createElement(Chip, {
+                                key: cat.id,
+                                label: cat.name,
+                                icon: `fas ${cat.icon}`,
+                                active: catFilter === cat.id,
+                                onClick: () => setCatFilter(catFilter === cat.id ? '' : cat.id)
+                            })
+                        )
+                    )
+                ),
+                filtered.length === 0 ?
+                React.createElement('div', { className: 'empty-state' },
+                    React.createElement('i', { className: 'fas fa-inbox' }),
+                    React.createElement('p', { className: 'font-medium' }, 'Aucune mission trouvée'),
+                    React.createElement('p', { className: 'text-sm' }, 'Essayez d\'autres filtres ou publiez une mission.')
+                ) :
+                filtered.map(m => React.createElement(MissionCard, { key: m.id, mission: m, onClick: (id) =>
+                        navigate('/missions/' + id) }))
+            );
+        }
+
+        // --- Détail mission ---
+        function MissionDetailPage() {
+            const app = useApp();
+            const id = window.location.pathname.split('/')[2];
+            const mission = app.Api.getMission(id);
+            const [applied, setApplied] = useState(false);
+
+            if (!mission) {
+                return React.createElement(PageWrapper, { title: 'Mission introuvable', back: '/marketplace' },
+                    React.createElement('div', { className: 'empty-state' },
+                        React.createElement('i', { className: 'fas fa-exclamation-triangle' }),
+                        React.createElement('p', null, 'Cette mission n\'existe pas ou a été supprimée.')
+                    )
+                );
+            }
+
+            const poster = app.Api.getUser(mission.postedBy);
+            const isOwner = app.user && app.user.id === mission.postedBy;
+            const hasApplied = mission.applications.includes(app.user?.id);
+            const applicants = app.Api.getApplicants(mission.id);
+            const catName = app.getCategoryName(mission.category);
+            const catIcon = app.getCategoryIcon(mission.category);
+
+            const handleApply = () => {
+                if (!app.user) { navigate('/login'); return; }
+                if (hasApplied) return;
+                const ok = app.applyMission(mission.id);
+                if (ok) {
+                    setApplied(true);
+                    app.sendMessage(mission.postedBy,
+                        `Je postule pour "${mission.title}". Disponible dès maintenant.`, mission.id);
+                    app.refresh();
+                }
+            };
+
+            const handleContact = () => {
+                if (!app.user) { navigate('/login'); return; }
+                navigate('/messages');
+            };
+
+            return React.createElement(PageWrapper, {
+                title: null,
+                back: '/marketplace'
+            },
+                React.createElement('div', { className: 'card' },
+                    React.createElement('div', { className: 'flex justify-between items-start mb-2' },
+                        React.createElement('h2', { className: 'text-xl font-bold' }, mission.title),
+                        mission.urgency ? React.createElement('span', { className: 'badge badge-urgent' },
+                            'Urgent') : null
+                    ),
+                    React.createElement('div', { className: 'flex flex-wrap gap-2 text-sm text-muted mb-3' },
+                        React.createElement('span', null,
+                            React.createElement('i', { className: `fas ${catIcon}` }), ' ', catName
+                        ),
+                        React.createElement('span', null,
+                            React.createElement('i', { className: 'fas fa-map-marker-alt' }), ' ', mission.location
+                        ),
+                        React.createElement('span', { className: 'font-bold text-orange' },
+                            mission.budget.toLocaleString(), ' FCFA'
+                        )
+                    ),
+                    React.createElement('p', { className: 'text-sm mb-3' }, mission.description),
+                    React.createElement('div', { className: 'flex items-center gap-3 p-3 bg-gray-50 rounded-xl mb-3' },
+                        React.createElement('div', { className: 'w-10 h-10 rounded-full bg-orange-light flex items-center justify-center text-orange' },
+                            React.createElement('i', { className: 'fas fa-user' })
+                        ),
+                        React.createElement('div', { className: 'flex-1' },
+                            React.createElement('p', { className: 'font-medium' }, poster ? poster.name : 'Utilisateur'),
+                            React.createElement('p', { className: 'text-xs text-muted' },
+                                'Publié le ', new Date(mission.createdDate).toLocaleDateString('fr-CI')
+                            )
+                        ),
+                        poster && poster.rating > 0 ?
+                        React.createElement(RatingDisplay, { rating: poster.rating }) : null
+                    ),
+                    React.createElement('div', { className: 'flex flex-col gap-2' },
+                        mission.status === 'open' && !isOwner ?
+                        React.createElement('button', {
+                            className: `btn ${hasApplied || applied ? 'btn-white' : 'btn-primary'}`,
+                            onClick: handleApply,
+                            disabled: hasApplied || applied
+                        },
+                            hasApplied || applied ?
+                            React.createElement(React.Fragment, null,
+                                React.createElement('i', { className: 'fas fa-check-circle text-green' }),
+                                ' Candidature envoyée'
+                            ) :
+                            React.createElement(React.Fragment, null,
+                                React.createElement('i', { className: 'fas fa-paper-plane' }),
+                                ' Postuler à cette mission'
+                            )
+                        ) : null,
+                        mission.status !== 'open' ?
+                        React.createElement('span', { className: 'text-center text-muted text-sm' },
+                            'Cette mission est déjà fermée.'
+                        ) : null,
+                        isOwner ?
+                        React.createElement('span', { className: 'text-center text-muted text-sm' },
+                            'Vous êtes le propriétaire de cette mission.',
+                            applicants.length > 0 ? React.createElement('span', { className: 'block mt-1 font-medium' },
+                                applicants.length, ' candidat(s) ont postulé.'
+                            ) : null
+                        ) : null,
+                        !isOwner && app.user ?
+                        React.createElement('button', {
+                            className: 'btn btn-outline btn-sm',
+                            onClick: handleContact
+                        },
+                            React.createElement('i', { className: 'fas fa-envelope' }),
+                            ' Contacter'
+                        ) : null
+                    )
+                ),
+                isOwner && applicants.length > 0 ?
+                React.createElement('div', { className: 'card mt-3' },
+                    React.createElement('h3', { className: 'font-bold mb-2' }, 'Candidats (', applicants.length, ')'),
+                    applicants.map(a =>
+                        React.createElement('div', { key: a.id, className: 'flex items-center gap-3 py-2 border-b border-gray-100 last:border-0' },
+                            React.createElement('div', { className: 'w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500' },
+                                React.createElement('i', { className: 'fas fa-user' })
+                            ),
+                            React.createElement('div', { className: 'flex-1' },
+                                React.createElement('p', { className: 'font-medium text-sm' }, a.name),
+                                React.createElement('p', { className: 'text-xs text-muted' }, a.location)
+                            ),
+                            React.createElement(RatingDisplay, { rating: a.rating })
+                        )
+                    )
+                ) : null
+            );
+        }
+
+        // --- Publier une mission (corrigé) ---
+        function PostMissionPage() {
+            const app = useApp();
+            const [form, setForm] = useState({
+                title: '',
+                description: '',
+                category: '',
+                location: '',
+                budget: '',
+                urgency: false,
+                isFormal: false,
+                startDate: '',
+                endDate: '',
+            });
+            const [submitting, setSubmitting] = useState(false);
+            const [success, setSuccess] = useState(false);
+
+            // Redirection si non connecté
+            useEffect(() => {
+                if (!app.user) {
+                    navigate('/login');
+                }
+            }, [app.user]);
+
+            if (!app.user) return null;
+
+            const handleChange = (e) => {
+                const { name, value, type, checked } = e.target;
+                setForm(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!form.title.trim() || !form.description.trim() || !form.category || !form.location || !form.budget) {
+                    alert('Veuillez remplir tous les champs obligatoires.');
+                    return;
+                }
+                setSubmitting(true);
+                setTimeout(() => {
+                    app.postMission({
+                        title: form.title,
+                        description: form.description,
+                        category: form.category,
+                        location: form.location,
+                        budget: parseInt(form.budget),
+                        urgency: form.urgency,
+                        isFormal: form.isFormal,
+                        startDate: form.startDate || new Date().toISOString(),
+                        endDate: form.endDate || '',
+                    });
+                    setSubmitting(false);
+                    setSuccess(true);
+                    setTimeout(() => { navigate('/marketplace'); }, 1500);
+                }, 500);
+            };
+
+            const categories = app.Api.getCategories();
+
+            return React.createElement(PageWrapper, { title: 'Publier une mission', back: '/marketplace' },
+                success ?
+                React.createElement('div', { className: 'card bg-green-light text-center py-8' },
+                    React.createElement('i', { className: 'fas fa-check-circle text-4xl text-green mb-3' }),
+                    React.createElement('h3', { className: 'font-bold text-green' }, 'Mission publiée !'),
+                    React.createElement('p', { className: 'text-sm text-muted' }, 'Redirection vers le marché...')
+                ) :
+                React.createElement('form', { onSubmit: handleSubmit, className: 'card' },
+                    React.createElement('div', { className: 'input-group' },
+                        React.createElement('label', null, 'Titre de la mission *'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'title',
+                            value: form.title,
+                            onChange: handleChange,
+                            placeholder: 'ex: Électricien pour réparation',
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'input-group' },
+                        React.createElement('label', null, 'Description *'),
+                        React.createElement('textarea', {
+                            name: 'description',
+                            value: form.description,
+                            onChange: handleChange,
+                            placeholder: 'Décrivez la mission, les compétences requises...',
+                            rows: 3,
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'input-group' },
+                        React.createElement('label', null, 'Catégorie *'),
+                        React.createElement('select', {
+                            name: 'category',
+                            value: form.category,
+                            onChange: handleChange,
+                            required: true
+                        },
+                            React.createElement('option', { value: '' }, 'Sélectionnez...'),
+                            categories.map(c =>
+                                React.createElement('option', { key: c.id, value: c.id }, c.name)
+                            )
+                        )
+                    ),
+                    React.createElement('div', { className: 'input-group' },
+                        React.createElement('label', null, 'Localisation *'),
+                        React.createElement('input', {
+                            type: 'text',
+                            name: 'location',
+                            value: form.location,
+                            onChange: handleChange,
+                            placeholder: 'ex: Yopougon, Abidjan',
+                            required: true
+                        })
+                    ),
+                    React.createElement('div', { className: 'input-group' },
+                        React.createElement('label', null, 'Budget (FCFA) *'),
+                        React.createElement('input', {
+                            type: 'number',
+                            name: 'budget',
+                            value: form.budget,
+                            onChange: handleChange,
+                            placeholder: 'ex: 35000',
+                            required: true,
+                            min: 0
+                        })
+                    ),
+                    React.createElement('div', { className: 'flex flex-wrap gap-4 mb-3' },
+                        React.createElement('label', { className: 'flex items-center gap-2 text-sm' },
+                            React.createElement('input', {
+                                type: 'checkbox',
+                                name: 'urgency',
+                                checked: form.urgency,
+                                onChange: handleChange
+                            }),
+                            ' Mission urgente'
+                        ),
+                        React.createElement('label', { className: 'flex items-center gap-2 text-sm' },
+                            React.createElement('input', {
+                                type: 'checkbox',
+                                name: 'isFormal',
+                                checked: form.isFormal,
+                                onChange: handleChange
+                            }),
+                            ' Emploi formel'
+                        )
+                    ),
+                    React.createElement('div', { className: 'grid grid-cols-2 gap-3' },
+                        React.createElement('div', { className: 'input-group' },
+                            React.createElement('label', { className: 'text-sm' }, 'Date de début'),
+                            React.createElement('input', {
+                                type: 'date',
+                                name: 'startDate',
+                                value: form.startDate,
+                                onChange: handleChange
+                            })
+                        ),
+                        React.createElement('div', { className: 'input-group' },
+                            React.createElement('label', { className: 'text-sm' }, 'Date de fin'),
+                            React.createElement('input', {
+                                type: 'date',
+                                name: 'endDate',
+                                value: form.endDate,
+                                onChange: handleChange
+                            })
+                        )
+                    ),
+                    React.createElement('button', {
+                        type: 'submit',
+                        className: 'btn btn-primary mt-2',
+                        disabled: submitting
+                    },
+                        submitting ? React.createElement('i', { className: 'fas fa-spinner fa-spin' }) :
+                        React.createElement('i', { className: 'fas fa-plus-circle' }),
+                        ' Publier la mission'
+                    ),
+                    React.createElement('p', { className: 'text-xs text-muted mt-2 text-center' },
+                        'Une fois publiée, votre mission sera visible par tous les utilisateurs.'
+                    )
+                )
+            );
+        }
+
+        // --- Profil (corrigé) ---
+        function ProfilePage() {
+            const app = useApp();
+            const user = app.user;
+            const [editing, setEditing] = useState(false);
+            const [editData, setEditData] = useState({});
+
+            useEffect(() => {
+                if (!user) {
+                    navigate('/login');
+                }
+            }, [user]);
+
+            useEffect(() => {
+                if (user) {
+                    setEditData({ name: user.name, location: user.location, bio: user.bio || '' });
+                }
+            }, [user]);
+
+            if (!user) return null;
+
+            const reviews = app.getReviews(user.id);
+            const transactions = app.getTransactions(user.id);
+            const totalEarned = transactions.filter(t => t.type === 'payment').reduce((sum, t) => sum + t.amount, 0);
+
+            const handleSave = () => {
+                app.updateProfile(editData);
+                setEditing(false);
+            };
+
+            return React.createElement(PageWrapper, {
+                title: 'Mon profil',
+                back: '/',
+                actions: React.createElement('button', {
+                    className: 'btn-ghost btn-sm !p-2 !min-h-0 text-gray-600',
+                    onClick: () => { app.logout();
+                        navigate('/'); }
+                },
+                    React.createElement('i', { className: 'fas fa-sign-out-alt text-lg' })
+                )
+            },
+                React.createElement('div', { className: 'card text-center' },
+                    React.createElement('div', { className: 'w-20 h-20 rounded-full bg-orange-light mx-auto flex items-center justify-center text-3xl text-orange mb-2' },
+                        React.createElement('i', { className: 'fas fa-user' })
+                    ),
+                    editing ?
+                    React.createElement('div', { className: 'space-y-2' },
+                        React.createElement('input', {
+                            type: 'text',
+                            value: editData.name,
+                            onChange: (e) => setEditData({ ...editData, name: e.target.value }),
+                            placeholder: 'Nom',
+                            className: 'text-center'
+                        }),
+                        React.createElement('input', {
+                            type: 'text',
+                            value: editData.location,
+                            onChange: (e) => setEditData({ ...editData, location: e.target.value }),
+                            placeholder: 'Localisation',
+                            className: 'text-center'
+                        }),
+                        React.createElement('textarea', {
+                            value: editData.bio,
+                            onChange: (e) => setEditData({ ...editData, bio: e.target.value }),
+                            placeholder: 'Bio / compétences',
+                            className: 'text-center',
+                            rows: 2
+                        }),
+                        React.createElement('div', { className: 'flex gap-2' },
+                            React.createElement('button', { className: 'btn btn-primary btn-sm', onClick: handleSave },
+                                'Sauvegarder'
+                            ),
+                            React.createElement('button', { className: 'btn btn-ghost btn-sm', onClick: () =>
+                                    setEditing(false) },
+                                'Annuler'
+                            )
+                        )
+                    ) :
+                    React.createElement(React.Fragment, null,
+                        React.createElement('h2', { className: 'font-bold text-lg' }, user.name),
+                        React.createElement('p', { className: 'text-sm text-muted' },
+                            React.createElement('i', { className: 'fas fa-map-marker-alt' }), ' ', user.location
+                        ),
+                        user.bio ? React.createElement('p', { className: 'text-sm mt-1' }, user.bio) : null,
+                        React.createElement('div', { className: 'flex justify-center gap-4 mt-2 text-sm' },
+                            React.createElement('span', null,
+                                React.createElement('i', { className: 'fas fa-star text-orange' }), ' ',
+                                user.rating ? user.rating.toFixed(1) : '—'
+                            ),
+                            React.createElement('span', null,
+                                React.createElement('i', { className: 'fas fa-check-circle text-green' }), ' ',
+                                user.isVerified ? 'Vérifié' : 'Non vérifié'
+                            ),
+                            React.createElement('span', null,
+                                React.createElement('i', { className: 'fas fa-briefcase' }), ' ',
+                                user.totalMissions, ' missions'
+                            )
+                        ),
+                        React.createElement('button', { className: 'btn btn-ghost btn-sm mt-2', onClick: () =>
+                                setEditing(true) },
+                            React.createElement('i', { className: 'fas fa-edit' }),
+                            ' Modifier le profil'
+                        )
+                    )
+                ),
+                React.createElement('div', { className: 'card mt-3' },
+                    React.createElement('div', { className: 'flex justify-between items-center' },
+                        React.createElement('div', null,
+                            React.createElement('h3', { className: 'font-bold text-sm' }, 'Statut auto-entrepreneur'),
+                            React.createElement('p', { className: 'text-xs text-muted' },
+                                user.autoEntrepreneur ? '✅ Actif' : '❌ Non activé'
+                            )
+                        ),
+                        React.createElement('button', {
+                            className: 'btn btn-secondary btn-sm !min-h-0 !py-1 !px-3 text-xs',
+                            onClick: () => navigate('/formalisation')
+                        },
+                            user.autoEntrepreneur ? 'Voir mon statut' : 'S\'informer'
+                        )
+                    )
+                ),
+                React.createElement('div', { className: 'card mt-3' },
+                    React.createElement('h3', { className: 'font-bold text-sm mb-1' }, 'Revenus sur la plateforme'),
+                    React.createElement('p', { className: 'text-2xl font-bold text-green' },
+                        totalEarned.toLocaleString(), ' FCFA'
+                    ),
+                    React.createElement('p', { className: 'text-xs text-muted' },
+                        transactions.length, ' paiement(s) effectué(s)'
+                    ),
+                    React.createElement('button', {
+                        className: 'btn btn-ghost btn-sm mt-1 !min-h-0 !py-1 text-sm',
+                        onClick: () => navigate('/revenue')
+                    },
+                        'Voir le détail →'
+                    )
+                ),
+                reviews.length > 0 ?
+                React.createElement('div', { className: 'card mt-3' },
+                    React.createElement('h3', { className: 'font-bold text-sm mb-2' },
+                        'Avis reçus (', reviews.length, ')'
+                    ),
+                    reviews.slice(0, 3).map(r =>
+                        React.createElement('div', { key: r.id, className: 'py-2 border-b border-gray-100 last:border-0' },
+                            React.createElement('div', { className: 'flex items-center justify-between' },
+                                React.createElement('span', { className: 'font-medium text-sm' },
+                                    app.getUserName(r.reviewerId)
+                                ),
+                                React.createElement(Stars, { rating: r.rating })
+                            ),
+                            React.createElement('p', { className: 'text-sm text-muted' }, r.comment),
+                            React.createElement('span', { className: 'text-xs text-muted' },
+                                new Date(r.date).toLocaleDateString('fr-CI')
+                            )
+                        )
+                    )
+                ) : null
+            );
+        }
+
+        // --- Formations ---
+        function TrainingsPage() {
+            const app = useApp();
+            const [search, setSearch] = useState('');
+            const [catFilter, setCatFilter] = useState('');
+
+            let filtered = app.trainings;
+            if (catFilter) filtered = filtered.filter(t => t.category === catFilter);
+            if (search.trim()) {
+                const term = search.toLowerCase();
+                filtered = filtered.filter(t =>
+                    t.title.toLowerCase().includes(term) ||
+                    t.description.toLowerCase().includes(term) ||
+                    t.provider.toLowerCase().includes(term)
+                );
+            }
+
+            const categories = app.Api.getCategories();
+
+            return React.createElement(PageWrapper, { title: 'Formations professionnelles', back: '/' },
+                React.createElement('div', { className: 'mb-3' },
+                    React.createElement('div', { className: 'relative' },
+                        React.createElement('i', { className: 'fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400' }),
+                        React.createElement('input', {
+                            type: 'text',
+                            placeholder: 'Rechercher une formation...',
+                            value: search,
+                            onChange: (e) => setSearch(e.target.value),
+                            className: 'pl-10'
+                        })
+                    ),
+                    React.createElement('div', { className: 'flex gap-1 overflow-x-auto mt-2 pb-1' },
+                        React.createElement(Chip, {
+                            label: 'Tous',
+                            active: !catFilter,
+                            onClick: () => setCatFilter('')
+                        }),
+                        categories.slice(0, 10).map(cat =>
+                            React.createElement(Chip, {
+                                key: cat.id,
+                                label: cat.name,
+                                icon: `fas ${cat.icon}`,
+                                active: catFilter === cat.id,
+                                onClick: () => setCatFilter(catFilter === cat.id ? '' : cat.id)
+                            })
+                        )
+                    )
+                ),
+                filtered.length === 0 ?
+                React.createElement('div', { className: 'empty-state' },
+                    React.createElement('i', { className: 'fas fa-graduation-cap' }),
+                    React.createElement('p', null, 'Aucune formation trouvée.')
+                ) :
+                filtered.map(t => React.createElement(TrainingCard, { key: t.id, training: t, onClick: (id) =>
+                        navigate('/trainings/' + id) }))
+            );
+        }
+
+        // --- Détail formation ---
+        function TrainingDetailPage() {
+            const app = useApp();
+            const id = window.location.pathname.split('/')[2];
+            const training = app.Api.getTraining(id);
+
+            if (!training) {
+                return React.createElement(PageWrapper, { title: 'Formation introuvable', back: '/trainings' },
+                    React.createElement('div', { className: 'empty-state' },
+                        React.createElement('i', { className: 'fas fa-exclamation-triangle' }),
+                        React.createElement('p', null, 'Cette formation n\'existe pas.')
+                    )
+                );
+            }
+
+            const catName = app.getCategoryName(training.category);
+            const catIcon = app.getCategoryIcon(training.category);
+
+            return React.createElement(PageWrapper, { title: null, back: '/trainings' },
+                React.createElement('div', { className: 'card' },
+                    React.createElement('h2', { className: 'text-xl font-bold' }, training.title),
+                    React.createElement('div', { className: 'flex flex-wrap gap-2 text-sm text-muted mb-2' },
+                        React.createElement('span', null,
+                            React.createElement('i', { className: `fas ${catIcon}` }), ' ', catName
+                        ),
+                        React.createElement('span', null,
+                            React.createElement('i', { className: 'fas fa-clock' }), ' ', training.duration
+                        ),
+                        React.createElement('span', { className: 'badge badge-green' },
+                            training.insertionRate, '% insertion'
+                        )
+                    ),
+                    React.createElement('p', { className: 'text-sm mb-3' }, training.description),
+                    React.createElement('div', { className: 'grid grid-cols-2 gap-2 text-sm mb-3' },
+                        React.createElement('div', null,
+                            React.createElement('span', { className: 'text-muted' }, 'Organisme'),
+                            React.createElement('p', { className: 'font-medium' }, training.provider)
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('span', { className: 'text-muted' }, 'Lieu'),
+                            React.createElement('p', { className: 'font-medium' }, training.location)
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('span', { className: 'text-muted' }, 'Tarif'),
+                            React.createElement('p', { className: 'font-bold text-green' },
+                                training.price.toLocaleString(), ' FCFA'
+                            )
+                        ),
+                        React.createElement('div', null,
+                            React.createElement('span', { className: 'text-muted' }, 'Places disponibles'),
+                            React.createElement('p', { className: 'font-medium' }, training.availableSpots)
+                        )
+                    ),
+                    React.createElement('div', { className: 'flex flex-col gap-2' },
+                        React.createElement('button', {
+                            className: 'btn btn-secondary',
+                            onClick: () => {
+                                if (!app.user) { navigate('/login'); return; }
+                                alert('✅ Demande d\'inscription envoyée !\nUn conseiller vous contactera sous 48h.');
+                            }
+                        },
+                            React.createElement('i', { className: 'fas fa-pen' }),
+                            ' S\'inscrire à cette formation'
+                        ),
+                        training.isCertified ?
+                        React.createElement('p', { className: 'text-xs text-green text-center' },
+                            React.createElement('i', { className: 'fas fa-certificate' }),
+                            ' Formation certifiée reconnue par l\'État'
+                        ) : null
+                    )
+                )
+            );
+        }
+
+        // --- Messagerie (corrigée) ---
+        function MessagesPage() {
+            const app = useApp();
+            const [selectedUser, setSelectedUser] = useState(null);
+            const [msgText, setMsgText] = useState('');
+            const messagesRef = useRef(null);
+
+            useEffect(() => {
+                if (!app.user) {
+                    navigate('/login');
+                }
+            }, [app.user]);
+
+            if (!app.user) return null;
+
+            const conversations = useMemo(() => {
+                const map = {};
+                app.messages.forEach(msg => {
+                    const otherId = msg.senderId === app.user.id ? msg.receiverId : msg.senderId;
+                    if (!map[otherId]) map[otherId] = [];
+                    map[otherId].push(msg);
+                });
+                return Object.entries(map).map(([userId, msgs]) => ({
+                    userId,
+                    user: app.Api.getUser(userId),
+                    messages: msgs.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)),
+                    last: msgs[msgs.length - 1],
+                    unread: msgs.filter(m => !m.isRead && m.receiverId === app.user.id).length,
+                })).sort((a, b) => new Date(b.last.timestamp) - new Date(a.last.timestamp));
+            }, [app.messages, app.user]);
+
+            const selectedConv = selectedUser ? conversations.find(c => c.userId === selectedUser) : null;
+
+            const handleSend = () => {
+                if (!msgText.trim() || !selectedUser) return;
+                app.sendMessage(selectedUser, msgText.trim(), null);
+                setMsgText('');
+                setTimeout(() => {
+                    if (messagesRef.current) {
+                        messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+                    }
+                }, 50);
+            };
+
+            return React.createElement(PageWrapper, {
+                title: 'Messagerie',
+                back: '/',
+                actions: React.createElement('span', { className: 'text-sm text-muted' },
+                    conversations.filter(c => c.unread > 0).length > 0 ?
+                    React.createElement('span', { className: 'badge badge-urgent' },
+                        conversations.filter(c => c.unread > 0).reduce((s, c) => s + c.unread, 0), ' non lus'
+                    ) : null
+                )
+            },
+                React.createElement('div', { className: 'flex flex-col md:flex-row gap-3' },
+                    React.createElement('div', { className: 'flex-1 card max-h-96 overflow-y-auto' },
+                        conversations.length === 0 ?
+                        React.createElement('div', { className: 'text-center text-muted py-8 text-sm' },
+                            React.createElement('i', { className: 'fas fa-inbox text-2xl block mb-2' }),
+                            'Aucun message pour le moment.'
+                        ) :
+                        conversations.map(conv =>
+                            React.createElement('div', {
+                                key: conv.userId,
+                                className: `flex items-center gap-3 p-2 rounded-xl cursor-pointer transition ${selectedUser === conv.userId ? 'bg-orange-light' : 'hover:bg-gray-50'}`,
+                                onClick: () => setSelectedUser(conv.userId)
+                            },
+                                React.createElement('div', { className: 'w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500' },
+                                    React.createElement('i', { className: 'fas fa-user' })
+                                ),
+                                React.createElement('div', { className: 'flex-1 min-w-0' },
+                                    React.createElement('div', { className: 'flex justify-between items-center' },
+                                        React.createElement('span', { className: 'font-medium text-sm truncate' },
+                                            conv.user ? conv.user.name : 'Utilisateur'
+                                        ),
+                                        conv.unread > 0 ?
+                                        React.createElement('span', { className: 'badge badge-urgent text-xs' },
+                                            conv.unread
+                                        ) : null
+                                    ),
+                                    React.createElement('p', { className: 'text-xs text-muted truncate' },
+                                        conv.last.content
+                                    )
+                                ),
+                                React.createElement('span', { className: 'text-xs text-muted flex-shrink-0' },
+                                    new Date(conv.last.timestamp).toLocaleTimeString('fr-CI', { hour: '2-digit',
+                                        minute: '2-digit' })
+                                )
+                            )
+                        )
+                    ),
+                    React.createElement('div', { className: 'flex-1 card' },
+                        selectedConv ?
+                        React.createElement(React.Fragment, null,
+                            React.createElement('div', { className: 'flex items-center gap-2 pb-2 border-b border-gray-100' },
+                                React.createElement('div', { className: 'w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500' },
+                                    React.createElement('i', { className: 'fas fa-user' })
+                                ),
+                                React.createElement('span', { className: 'font-medium' },
+                                    selectedConv.user ? selectedConv.user.name : 'Utilisateur'
+                                )
+                            ),
+                            React.createElement('div', {
+                                ref: messagesRef,
+                                className: 'flex flex-col gap-1 py-3 max-h-64 overflow-y-auto'
+                            },
+                                selectedConv.messages.map(msg => {
+                                    const isSent = msg.senderId === app.user.id;
+                                    return React.createElement('div', { key: msg.id, className: `flex flex-col ${isSent ? 'items-end' : 'items-start'}` },
+                                        React.createElement('div', { className: `msg-bubble ${isSent ? 'sent' : 'received'}` },
+                                            msg.content
+                                        ),
+                                        React.createElement('span', { className: 'msg-time' },
+                                            new Date(msg.timestamp).toLocaleTimeString('fr-CI', { hour: '2-digit',
+                                                minute: '2-digit' })
+                                        )
+                                    );
+                                })
+                            ),
+                            React.createElement('div', { className: 'flex gap-2 mt-2' },
+                                React.createElement('input', {
+                                    type: 'text',
+                                    value: msgText,
+                                    onChange: (e) => setMsgText(e.target.value),
+                                    placeholder: 'Écrire un message...',
+                                    onKeyDown: (e) => { if (e.key === 'Enter') handleSend(); },
+                                    className: 'flex-1'
+                                }),
+                                React.createElement('button', {
+                                    className: 'btn btn-primary !w-auto !min-h-0 !px-4 !py-2',
+                                    onClick: handleSend,
+                                    disabled: !msgText.trim()
+                                },
+                                    React.createElement('i', { className: 'fas fa-paper-plane' })
+                                )
+                            )
+                        ) :
+                        React.createElement('div', { className: 'text-center text-muted py-12 text-sm' },
+                            React.createElement('i', { className: 'fas fa-comments text-3xl block mb-3' }),
+                            'Sélectionnez une conversation pour discuter.'
+                        )
+                    )
+                )
+            );
+        }
+
+        // --- Notifications ---
+        function NotificationsPage() {
+            const app = useApp();
+            const notifs = app.notifications || [];
+
+            if (!app.user) {
+                useEffect(() => { navigate('/login'); }, []);
+                return null;
+            }
+
+            const unread = notifs.filter(n => !n.isRead);
+
+            return React.createElement(PageWrapper, { title: 'Notifications', back: '/' },
+                unread.length > 0 ?
+                React.createElement('button', {
+                    className: 'btn btn-ghost btn-sm !min-h-0 !py-1 text-sm mb-3',
+                    onClick: () => { notifs.forEach(n => app.markNotificationRead(n.id));
+                        app.refresh(); }
+                },
+                    React.createElement('i', { className: 'fas fa-check-double' }),
+                    ' Tout marquer comme lu'
+                ) : null,
+                notifs.length === 0 ?
+                React.createElement('div', { className: 'empty-state' },
+                    React.createElement('i', { className: 'fas fa-bell-slash' }),
+                    React.createElement('p', null, 'Aucune notification.')
+                ) :
+                notifs.map(n =>
+                    React.createElement('div', {
+                        key: n.id,
+                        className: `card mb-2 ${n.isRead ? 'opacity-60' : 'border-l-4 border-l-orange'}`,
+                        onClick: () => {
+                            app.markNotificationRead(n.id);
+                            app.refresh();
+                            if (n.link) navigate(n.link);
+                        }
+                    },
+                        React.createElement('div', { className: 'flex items-start gap-3' },
+                            React.createElement('div', { className: `w-8 h-8 rounded-full flex items-center justify-center ${n.type === 'mission' ? 'bg-orange-light text-orange' : 'bg-green-light text-green'}` },
+                                React.createElement('i', { className: `fas ${n.type === 'mission' ? 'fa-briefcase' : n.type === 'training' ? 'fa-graduation-cap' : 'fa-envelope'}` })
+                            ),
+                            React.createElement('div', { className: 'flex-1' },
+                                React.createElement('p', { className: 'text-sm' }, n.content),
+                                React.createElement('span', { className: 'text-xs text-muted' },
+                                    new Date(n.timestamp).toLocaleString('fr-CI')
+                                )
+                            ),
+                            !n.isRead ?
+                            React.createElement('span', { className: 'w-2 h-2 rounded-full bg-orange flex-shrink-0 mt-1' }) :
+                            null
+                        )
+                    )
+                )
+            );
+        }
+
+        // --- Formalisation (corrigée) ---
+        function FormalisationPage() {
+            const app = useApp();
+            const user = app.user;
+
+            useEffect(() => {
+                if (!user) {
+                    navigate('/login');
+                }
+            }, [user]);
+
+            if (!user) return null;
+
+            const [step, setStep] = useState(1);
+            const [form, setForm] = useState({ nom: user.name, activite: '', lieu: '' });
+
+            const handleNext = () => {
+                if (step === 1 && !form.activite) { alert('Veuillez décrire votre activité.'); return; }
+                if (step === 2 && !form.lieu) { alert('Veuillez indiquer le lieu d\'exercice.'); return; }
+                if (step < 3) setStep(step + 1);
+                else {
+                    app.updateProfile({ autoEntrepreneur: true });
+                    alert('✅ Félicitations ! Vous êtes maintenant auto-entrepreneur.\nVotre numéro de compte contribuable vous sera envoyé par SMS.');
+                    navigate('/profile');
+                }
+            };
+
+            return React.createElement(PageWrapper, { title: 'Devenir auto-entrepreneur', back: '/profile' },
+                React.createElement('div', { className: 'card' },
+                    React.createElement('div', { className: 'flex justify-between mb-4 text-sm text-muted' },
+                        React.createElement('span', { className: step >= 1 ? 'text-orange font-bold' : '' }, '1. Activité'),
+                        React.createElement('span', null, '→'),
+                        React.createElement('span', { className: step >= 2 ? 'text-orange font-bold' : '' }, '2. Lieu'),
+                        React.createElement('span', null, '→'),
+                        React.createElement('span', { className: step >= 3 ? 'text-orange font-bold' : '' }, '3. Validation')
+                    ),
+                    { 1: React.createElement(React.Fragment, null,
+                            React.createElement('h3', { className: 'font-bold' }, 'Quelle est votre activité ?'),
+                            React.createElement('p', { className: 'text-sm text-muted mb-3' },
+                                'Décrivez votre métier ou service (ex: couture, électricité, coiffure...)'
+                            ),
+                            React.createElement('textarea', {
+                                className: 'w-full',
+                                rows: 3,
+                                value: form.activite,
+                                onChange: (e) => setForm({ ...form, activite: e.target.value }),
+                                placeholder: 'ex: Je suis couturière spécialisée dans les tenues traditionnelles...'
+                            })
+                        ),
+                        2: React.createElement(React.Fragment, null,
+                            React.createElement('h3', { className: 'font-bold' }, 'Où exercez-vous ?'),
+                            React.createElement('p', { className: 'text-sm text-muted mb-3' },
+                                'Indiquez votre quartier / ville pour les clients.'
+                            ),
+                            React.createElement('input', {
+                                type: 'text',
+                                value: form.lieu,
+                                onChange: (e) => setForm({ ...form, lieu: e.target.value }),
+                                placeholder: 'ex: Yopougon, Abidjan'
+                            })
+                        ),
+                        3: React.createElement(React.Fragment, null,
+                            React.createElement('h3', { className: 'font-bold text-green' },
+                                React.createElement('i', { className: 'fas fa-check-circle' }),
+                                ' Vérification'
+                            ),
+                            React.createElement('div', { className: 'bg-green-light p-3 rounded-xl mt-2' },
+                                React.createElement('p', { className: 'text-sm' },
+                                    React.createElement('strong', null, 'Activité : '), form.activite
+                                ),
+                                React.createElement('p', { className: 'text-sm' },
+                                    React.createElement('strong', null, 'Lieu : '), form.lieu
+                                ),
+                                React.createElement('p', { className: 'text-sm' },
+                                    React.createElement('strong', null, 'Nom : '), form.nom
+                                )
+                            ),
+                            React.createElement('p', { className: 'text-xs text-muted mt-3' },
+                                'En validant, vous acceptez de recevoir votre numéro de compte contribuable par SMS.'
+                            )
+                        )
+                    } [step],
+                    React.createElement('div', { className: 'flex gap-2 mt-4' },
+                        step > 1 ?
+                        React.createElement('button', { className: 'btn btn-white flex-1', onClick: () => setStep(step - 1) },
+                            'Retour'
+                        ) : null,
+                        React.createElement('button', { className: `btn ${step === 3 ? 'btn-secondary' : 'btn-primary'} flex-1`, onClick: handleNext },
+                            step === 3 ? 'Valider' : 'Continuer'
+                        )
+                    )
+                ),
+                React.createElement('div', { className: 'text-xs text-muted text-center mt-2 p-3 bg-gray-50 rounded-xl' },
+                    React.createElement('i', { className: 'fas fa-info-circle' }),
+                    ' L\'obtention du statut d\'auto-entrepreneur vous permet d\'accéder au microcrédit et de formaliser votre activité.'
+                )
+            );
+        }
+
+        // --- Revenus (corrigée) ---
+        function RevenuePage() {
+            const app = useApp();
+            const user = app.user;
+
+            useEffect(() => {
+                if (!user) {
+                    navigate('/login');
+                }
+            }, [user]);
+
+            if (!user) return null;
+
+            const transactions = app.getTransactions(user.id);
+            const total = transactions.reduce((sum, t) => sum + (t.type === 'payment' ? t.amount : 0), 0);
+
+            return React.createElement(PageWrapper, { title: 'Mes revenus', back: '/profile' },
+                React.createElement('div', { className: 'card text-center mb-3' },
+                    React.createElement('p', { className: 'text-sm text-muted' }, 'Total gagné sur Djassa Emploi'),
+                    React.createElement('p', { className: 'text-3xl font-bold text-green' },
+                        total.toLocaleString(), ' FCFA'
+                    ),
+                    React.createElement('p', { className: 'text-xs text-muted' },
+                        transactions.length, ' paiement(s)'
+                    )
+                ),
+                transactions.length === 0 ?
+                React.createElement('div', { className: 'empty-state' },
+                    React.createElement('i', { className: 'fas fa-wallet' }),
+                    React.createElement('p', null, 'Aucune transaction pour le moment.')
+                ) :
+                transactions.map(t =>
+                    React.createElement('div', { key: t.id, className: 'card mb-2' },
+                        React.createElement('div', { className: 'flex justify-between items-center' },
+                            React.createElement('div', null,
+                                React.createElement('span', { className: 'font-medium' },
+                                    t.type === 'payment' ? 'Paiement reçu' : 'Dépôt'
+                                ),
+                                React.createElement('p', { className: 'text-xs text-muted' },
+                                    new Date(t.date).toLocaleDateString('fr-CI'),
+                                    t.missionId ? ` · Mission #${t.missionId.slice(1,5)}` : ''
+                                )
+                            ),
+                            React.createElement('span', { className: `font-bold ${t.type === 'payment' ? 'text-green' : 'text-gray-500'}` },
+                                t.type === 'payment' ? '+' : '', t.amount.toLocaleString(), ' FCFA'
+                            )
+                        ),
+                        React.createElement('span', { className: `badge ${t.status === 'completed' ? 'badge-green' : 'badge-gray'} text-xs` },
+                            t.status === 'completed' ? '✓ Terminé' : 'En attente'
+                        )
+                    )
+                )
+            );
+        }
+
+        // ================================================================
+        // 5. ROUTEUR & RENDU
+        // ================================================================
+
+        function renderApp() {
+            const path = window.location.pathname;
+
+            let Page = HomePage;
+            if (path === '/login') Page = LoginPage;
+            else if (path === '/marketplace') Page = MarketplacePage;
+            else if (path.startsWith('/missions/')) Page = MissionDetailPage;
+            else if (path === '/post') Page = PostMissionPage;
+            else if (path === '/profile') Page = ProfilePage;
+            else if (path === '/trainings') Page = TrainingsPage;
+            else if (path.startsWith('/trainings/')) Page = TrainingDetailPage;
+            else if (path === '/messages') Page = MessagesPage;
+            else if (path === '/notifications') Page = NotificationsPage;
+            else if (path === '/formalisation') Page = FormalisationPage;
+            else if (path === '/revenue') Page = RevenuePage;
+
+            const root = ReactDOM.createRoot(document.getElementById('app'));
+            root.render(
+                React.createElement(AppProvider, null,
+                    React.createElement(React.Fragment, null,
+                        React.createElement(Page, null),
+                        React.createElement(BottomNav, null)
+                    )
+                )
+            );
+        }
+
+        window.addEventListener('popstate', renderApp);
+        renderApp();
+
+        // ================================================================
+        // 6. ARBORESCENCE & MODÈLE DE DONNÉES (affichés en console)
+        // ================================================================
+        console.log('=== DJASSA EMPLOI - ARBORESCENCE ===');
+        console.log(`
+        📱 Pages principales :
+        ├── /               → Accueil (feed, stats, catégories)
+        ├── /login          → Connexion / Inscription par téléphone
+        ├── /marketplace    → Marketplace (filtres, recherche)
+        ├── /missions/:id   → Détail d'une mission (candidature, contact)
+        ├── /post           → Publier une mission
+        ├── /profile        → Profil utilisateur (portfolio, avis, revenus)
+        ├── /trainings      → Catalogue des formations
+        ├── /trainings/:id  → Détail d'une formation
+        ├── /messages       → Messagerie intégrée
+        ├── /notifications  → Centre de notifications
+        ├── /formalisation  → Guide auto-entrepreneur
+        └── /revenue        → Suivi des revenus
+        `);
+
+        console.log('=== MODÈLE DE DONNÉES ===');
+        console.log(`
+        📦 Users : id, phone, name, role, location, bio, avatar, rating, totalMissions, joinedDate, isVerified, autoEntrepreneur, revenue
+        📦 Missions : id, title, description, category, location, budget, urgency, status, postedBy, assignedTo, createdDate, startDate, endDate, isFormal, applications[]
+        📦 Trainings : id, title, description, provider, duration, location, price, insertionRate, category, startDate, endDate, availableSpots, isCertified
+        📦 Reviews : id, missionId, reviewerId, revieweeId, rating, comment, date
+        📦 Messages : id, senderId, receiverId, content, timestamp, isRead, missionId
+        📦 Notifications : id, userId, type, content, isRead, timestamp, link
+        📦 Transactions : id, userId, amount, type, status, date, missionId
+        📦 Categories : id, name, icon
+        `);
+
+        console.log('=== STRATÉGIE DE MONÉTISATION ===');
+        console.log(`
+        💰 Revenus (sans pénaliser les précaires) :
+        1. Commission 5% sur les missions payées via Mobile Money (plafonnée à 3000 FCFA)
+        2. Abonnement premium pour les centres de formation (mise en avant, statistiques)
+        3. Options boost pour les employeurs (mise en avant de l'offre, 2000 FCFA)
+        4. Partenariats avec les opérateurs Mobile Money (cashback)
+        5. Service de microcrédit (commission de gestion de 3% sur les prêts)
+        `);
+    </script>
+
+</body>
+</html>
